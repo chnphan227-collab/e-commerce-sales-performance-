@@ -22,12 +22,7 @@ This project uses the publicly available [theLook E-commerce dataset](https://co
 
 ## 2. Business Objective
 
-Analyze e-commerce sales performance to:
-
-- Evaluate overall sales results and revenue trends.
-- Identify the contribution of products, brands, and categories to total revenue.
-- Understand the key components influencing Average Order Value (AOV).
-- Examine order status patterns and identify potential cancellation and return issues.
+Analyze e-commerce sales performance to: Analyze e-commerce sales performance to understand revenue trends, product category contributions, and customer purchasing behavior, supporting data-driven business decisions.
 
 The analysis aims to generate actionable insights that support data-driven sales and operational decisions.
 
@@ -37,17 +32,17 @@ The analysis aims to generate actionable insights that support data-driven sales
 
 The theLook E-commerce dataset contains information about users, orders, order items, products, inventory, distribution centers, and website events.
 
-### Tables and Grain
+### Tables and Columns
 
-| Table | Grain | Description |
-|---|---|---|
-| `users` | One row per user | User profiles and acquisition information |
-| `orders` | One row per order | Order-level information and status |
-| `order_items` | One row per order item | Product-level transaction information |
-| `products` | One row per product | Product attributes, categories, brands, and pricing |
-| `events` | One row per event | Website user activity and event information |
-| `inventory_items` | One row per inventory item | Individual inventory item information |
-| `distribution_centers` | One row per distribution center | Distribution center information |
+| Table | Columns |
+|---|---|
+| `users` | `id`, `first_name`, `last_name`, `email`, `age`, `gender`, `state`, `street_address`, `postal_code`, `city`, `country`, `latitude`, `longitude`, `traffic_source`, `created_at` |
+| `orders` | `order_id`, `user_id`, `status`, `gender`, `created_at`, `returned_at`, `shipped_at`, `delivered_at`, `num_of_item` |
+| `order_items` | `id`, `order_id`, `user_id`, `product_id`, `inventory_item_id`, `status`, `created_at`, `shipped_at`, `delivered_at`, `returned_at`, `sale_price` |
+| `products` | `id`, `cost`, `category`, `name`, `brand`, `retail_price`, `department`, `sku`, `distribution_center_id` |
+| `events` | `id`, `user_id`, `sequence_number`, `session_id`, `created_at`, `ip_address`, `city`, `state`, `postal_code`, `browser`, `traffic_source`, `uri`, `event_type` |
+| `inventory_items` | `id`, `product_id`, `created_at`, `sold_at`, `cost`, `product_category`, `product_name`, `product_brand`, `product_retail_price`, `product_department`, `product_sku`, `product_distribution_center_id` |
+| `distribution_centers` | `id`, `name`, `latitude`, `longitude` |
 
 ### Data Dictionary
 
@@ -57,24 +52,7 @@ The Data Dictionary documents the tables and their fields, including data types 
 
 ---
 
-## 4. Data Understanding & Validation
-
-Before conducting the analysis, data validation is performed to assess data quality and understand the structure of the dataset.
-
-The validation process covers:
-
-- **Primary Key Validation:** Checking uniqueness and NULL values in key fields.
-- **Foreign Key Validation:** Checking relationships between tables and identifying orphan records.
-- **NULL Validation:** Identifying missing values in relevant fields.
-- **Duplicate Validation:** Checking for duplicate records.
-- **Data Consistency:** Examining relationships between order-level and item-level information, particularly order statuses and timestamps.
-- **Business Logic Validation:** Assessing whether the data supports the definitions used for sales metrics.
-
-Data quality findings and relevant limitations will be documented as part of the analysis.
-
----
-
-## 5. Sales Performance Analysis
+## 4. Sales Performance Analysis
 
 The analysis is organized into five areas:
 
@@ -123,18 +101,8 @@ Examine order processing outcomes and identify potential operational issues:
 
 ---
 
-## 6. Key Insights & Recommendations
+## 5. Key Insights & Recommendations
 
 This section will present the key findings from the analysis, explain their business implications, and provide recommendations based on the observed data.
 
 *To be completed after the analytical process.*
-
----
-
-## 7. Tools & Technologies
-
-| Tool | Purpose |
-|---|---|
-| Google BigQuery | Data exploration, validation, and SQL analysis |
-| Python (Google Colab) | Exploratory Data Analysis and further investigation |
-| Power BI | Dashboard development and data visualization |
