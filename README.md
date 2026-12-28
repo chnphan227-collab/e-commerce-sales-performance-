@@ -10,8 +10,6 @@ TheLook is a simulated online fashion retailer. Management wants to evaluate the
 
 This project uses the publicly available [theLook E-commerce dataset](https://console.cloud.google.com/marketplace/product/bigquery-public-data/thelook-ecommerce?hl=en&project=causal-flame-283208), hosted on Google BigQuery.
 
-**Note:** The dataset contains synthetic data and does not represent actual business transactions.
-
 ### Analysis Tools
 
 - **SQL:** Google BigQuery
@@ -22,7 +20,7 @@ This project uses the publicly available [theLook E-commerce dataset](https://co
 
 ## 2. Business Objective
 
-Analyze e-commerce sales performance to: Analyze e-commerce sales performance to understand revenue trends, product category contributions, and customer purchasing behavior, supporting data-driven business decisions.
+Analyze e-commerce sales performance to understand revenue trends, product category contributions, and customer purchasing behavior, supporting data-driven business decisions.
 
 The analysis aims to generate actionable insights that support data-driven sales and operational decisions.
 
